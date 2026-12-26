@@ -150,10 +150,10 @@
   image_height: 340
   image_source: https://bruceyg.github.io/rad/assets/rad-diagram.svg
   summary: >-
-    Retrieval-Augmented Defense (RAD) introduces a retrieval-based approach to LLM safety
-    that enables guardrails to adapt to emerging threats without retraining. We demonstrate
-    its effectiveness in jailbreak detection and introduce an evaluation framework for
-    controllable safety–utility trade-offs.
+    Retrieval-Augmented Defense (RAD) is a retrieval-based LLM guardrail that generalizes
+    to unseen jailbreak strategies and adapts to newly discovered attacks through training-free
+    database updates. We introduce an evaluation framework for controlling the safety–utility
+    trade-off under different false-refusal budgets.
   summary_source: https://aclanthology.org/2026.acl-long.1895.pdf
   author_credit_source: https://aclanthology.org/2026.acl-long.1895.pdf
 - id: rgcl
