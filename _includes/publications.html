@@ -3,6 +3,29 @@
   <span class="legend-separator" aria-hidden="true">&middot;</span>
   <span><span class="legend-mark" aria-hidden="true">&dagger;</span> Corresponding author</span>
 </p>
+<nav aria-labelledby="research-topics">
+  <h3 id="research-topics">Research Topics</h3>
+  <dl class="research-topics">
+    <dt>Reinforcement Learning and Post-Training</dt>
+    <dd>
+      <a href="#publication-atpo">ATPO</a>
+      <a href="#publication-dpo-ties">DPO with Ties</a>
+      <a href="#publication-dpo-mbr">DPO-MBR</a>
+    </dd>
+    <dt>AI Safety and Alignment</dt>
+    <dd>
+      <a href="#publication-rad">RAD</a>
+      <a href="#publication-atpo">ATPO</a>
+      <a href="#publication-rgcl">RA-HMD</a>
+    </dd>
+    <dt>Retrieval-Augmented Generation</dt>
+    <dd>
+      <a href="#publication-rad">RAD</a>
+      <a href="#publication-berag">BERAG</a>
+      <a href="#publication-rgcl">RA-HMD</a>
+    </dd>
+  </dl>
+</nav>
 <div class="publications-list">
   {% assign publication_years = site.data.publications | group_by: 'year' | sort: 'name' | reverse %}
   {% for year_group in publication_years %}
@@ -11,7 +34,7 @@
     <div class="publication-year-list">
   {% for publication in year_group.items %}
   <article class="publication-card{% if publication.image %} has-thumbnail{% endif %}"
-           aria-labelledby="publication-{{ publication.id }}">
+           id="publication-{{ publication.id }}" aria-labelledby="publication-title-{{ publication.id }}">
     {% if publication.image %}
     <div class="publication-visual">
       <img class="publication-thumbnail" src="{{ publication.image | relative_url }}"
@@ -21,7 +44,7 @@
     </div>
     {% endif %}
     <div class="publication-details">
-      <h4 class="publication-title" id="publication-{{ publication.id }}">
+      <h4 class="publication-title" id="publication-title-{{ publication.id }}">
         <a href="{{ publication.paper | escape }}">{{ publication.title | escape }}</a>
       </h4>
       <p class="publication-authors">

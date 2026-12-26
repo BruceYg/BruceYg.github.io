@@ -32,8 +32,10 @@
   image_height: 554
   image_source: https://bruceyg.github.io/ATPO-project-page/assets/overview.webp
   summary: >-
-    Trains video safety models to detect multiple harmful categories while allowing moderation
-    policies to adjust the balance between false alarms and missed detections.
+    Adaptive Tversky Policy Optimization (ATPO) explores reward design for multimodal
+    reinforcement learning. During GRPO post-training, it adaptively adjusts the penalties
+    for false positives and false negatives to enable controllable precision–recall trade-offs.
+    We evaluate this approach on multi-label video safety detection.
   summary_source: https://arxiv.org/pdf/2610.02019v1
   author_credit_source: https://arxiv.org/pdf/2610.02019v1
 - id: berag
@@ -148,8 +150,10 @@
   image_height: 340
   image_source: https://bruceyg.github.io/rad/assets/rad-diagram.svg
   summary: >-
-    Detects jailbreak attempts using retrieved attack examples, allowing defenses to incorporate
-    new attacks without retraining and adjust the balance between safety and usefulness.
+    Retrieval-Augmented Defense (RAD) introduces a retrieval-based approach to LLM safety
+    that enables guardrails to adapt to emerging threats without retraining. We demonstrate
+    its effectiveness in jailbreak detection and introduce an evaluation framework for
+    controllable safety–utility trade-offs.
   summary_source: https://aclanthology.org/2026.acl-long.1895.pdf
   author_credit_source: https://aclanthology.org/2026.acl-long.1895.pdf
 - id: rgcl
