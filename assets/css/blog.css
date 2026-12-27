@@ -447,7 +447,7 @@ aside h2, .read-next span {
 }
 @media (max-width: 374px) {
   .meta { font-size: 12px; }
-  .prose th, .prose td { padding-inline: 4px; }
+  .prose th, .prose td { padding-inline: 3px; }
   .author img { display: none; }
   .masthead nav { gap: 10px; }
   .author { font-size: 17px; }
