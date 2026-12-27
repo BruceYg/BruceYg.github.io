@@ -1,0 +1,57 @@
+---
+layout: blog
+title: Research Blog
+description: Notes on AI safety, post-training, and language models from my published papers.
+permalink: /blog/
+---
+<div class="intro">
+  <div>
+    <h1>{{ page.title }}</h1>
+    <p>A closer look at my papers on AI safety, post‑training, and language models.</p>
+  </div>
+  <img width="1620" height="540" src="{{ '/assets/img/blog/cambridge.webp' | relative_url }}" alt="">
+</div>
+{% if site.posts.size > 1 %}
+<div class="tools" hidden>
+  <div class="filters" role="group" aria-label="Filter by topic">
+    <button type="button" data-topic="" aria-pressed="true">All posts</button>
+    {% assign topics = site.posts | map: 'tags' | uniq | sort %}
+    {% for topic in topics %}
+    <button type="button" data-topic="{{ topic | escape }}" aria-pressed="false">{{ topic | escape }}</button>
+    {% endfor %}
+  </div>
+  <label class="topic-picker">
+    <select aria-label="Filter by topic"></select>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.2 16.2 5 5"/></svg>
+    <input type="search" aria-label="Search posts" placeholder="Search posts" autocomplete="off" aria-keyshortcuts="/">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+</div>
+<p class="sr-only" role="status"></p>
+<div class="no-results" hidden>
+  <h2>No matching posts</h2>
+  <button type="button">Clear search and filters</button>
+</div>
+{% endif %}
+{% if site.posts.size > 0 %}
+<section aria-label="Blog posts" class="entries">
+  {% for entry in site.posts %}
+  {% assign paper = site.data.publications | where: 'id', entry.paper_id | first %}
+  <article class="entry" data-tags="{{ entry.tags | jsonify | escape }}" data-paper="{{ paper.id | escape }} {{ paper.title | escape }}">
+    <div class="entry-info">
+      {% include blog-meta.html entry=entry paper=paper %}
+      <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape | replace_first: '? ', '? <br>' }}</a></h2>
+      <p>{{ entry.description | default: entry.excerpt | strip_html | escape }}</p>
+      <span class="read-link" aria-hidden="true">Read article
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </span>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<p class="no-results">While I work on the first post, you can <a href="{{ '/' | relative_url }}#publications-google-scholar">browse my papers</a>.</p>
+{% endif %}

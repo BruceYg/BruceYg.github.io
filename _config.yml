@@ -32,3 +32,9 @@ defaults:
         alt: Portrait of Guangyu Yang
         width: 640
         height: 800
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+      permalink: /blog/:slug/

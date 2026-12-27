@@ -59,6 +59,11 @@
       <p class="publication-summary">{{ publication.summary | escape }}</p>
       {% endif %}
       <div class="publication-links">
+        {% assign posts = site.posts | where: 'paper_id', publication.id %}
+        {% for post in posts %}
+        <a class="resource-link" href="{{ post.url | relative_url }}"
+           aria-label="Read blog post: {{ post.title | escape }}">Blog{% if posts.size > 1 %} {{ forloop.index }}{% endif %}</a>
+        {% endfor %}
         {% for resource in publication.links %}
         <a class="resource-link" href="{{ resource.url | escape }}"
            aria-label="{{ resource.label | escape }}: {{ publication.title | escape }}">{{ resource.label | escape }}</a>

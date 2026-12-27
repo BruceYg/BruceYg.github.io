@@ -1,0 +1,54 @@
+---
+layout: blog
+---
+{% assign paper = site.data.publications | where: 'id', page.paper_id | first %}
+<article class="post">
+  <a class="back" href="{{ '/blog/' | relative_url }}">
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+    All posts
+  </a>
+  <header class="post-head">
+    {% include blog-meta.html entry=page paper=paper %}
+    <h1>{{ page.title | escape | replace_first: '? ', '? <br>' }}</h1>
+    {% if page.description %}<p class="subtitle">{{ page.description | escape }}</p>{% endif %}
+    {% if page.author.name %}
+    <p class="byline">By <a href="{{ page.author.url | default: site.url | escape }}" rel="author">{{ page.author.name | escape }}</a></p>
+    {% endif %}
+  </header>
+  <div class="reading">
+    <aside aria-label="Article resources">
+      {% if paper %}
+      <section class="paper">
+        <h2>Related paper</h2>
+        <p>{{ paper.title | escape }}</p>
+        <div class="resources">
+          {% for link in paper.links %}
+          <a href="{{ link.url | escape }}">{{ link.label | escape }}
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      <nav class="toc" aria-label="On this page" hidden>
+        <h2>On this page</h2>
+        <details open><summary>On this page</summary></details>
+      </nav>
+    </aside>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</article>
+{% assign more = page.previous | default: page.next %}
+{% if more %}
+<a class="read-next" href="{{ more.url | relative_url }}">
+  <div>
+    <span>Read next</span>
+    <h2>{{ more.title | escape }}</h2>
+  </div>
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a>
+{% else %}
+<a class="back" href="{{ '/blog/' | relative_url }}">← All posts</a>
+{% endif %}
