@@ -244,6 +244,8 @@ input:not(:placeholder-shown) + kbd, input:focus + kbd { display: none; }
   margin: 22px 0 16px;
   letter-spacing: -.034em;
 }
+/* Leave room for the longer second line in question-led titles. */
+.post-head h1:has(br) { font-size: clamp(35px, 3.75vw, 46px); }
 .subtitle { max-width: 85ch; font-size: 20px; }
 .byline { margin-top: 14px; font-size: 15px; }
 .byline a { color: var(--accent); font-weight: 600; }

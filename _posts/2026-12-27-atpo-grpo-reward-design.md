@@ -1,6 +1,8 @@
 ---
-title: "When does GRPO beat SFT? Reward design for multi-label classification"
-description: "How adaptive rewards steer precision and recall during multimodal post-training"
+title: "When does GRPO beat SFT? Adaptive reward design for multimodal RL post-training"
+description: "How partial credit and adaptive penalties change the precision–recall trade-off in multi-label classification."
+last_modified_at: 2026-12-28 03:36:32 +0000
+show_twitter_description: true
 author:
   name: Guangyu Yang
   url: https://bruceyg.github.io/
@@ -64,6 +66,10 @@ That last 1.36-point win is quite specific to the metric. On Qwen3-VL, extended 
 The result that held up particularly well on Qwen2.5-VL was the comparison with a fixed reward. ATPO-G gained **5.35 Jaccard points on real videos and 5.17 on AI-generated videos** over fixed Tversky. The two extra epochs of SFT, meanwhile, actually cost us four points on the AI-generated split.
 
 ## Can we steer precision and recall with fixed penalties?
+
+We’re hardly the first to wonder how much credit a partially correct answer deserves. In a recent study on [multimodal reward design](https://arxiv.org/abs/2601.00215), Sharif and colleagues tried giving the model partial credit for answering four or six when the correct answer was five. [STAR-R1](https://arxiv.org/abs/2505.15804) goes a little further. If a model correctly identifies which object changed and which attribute changed, it still earns some credit even if it gets the new value wrong. [V-Rubrics](https://arxiv.org/abs/2608.25580) breaks down reference answers into individual claims that can be checked separately.
+
+In our robbery example, we know exactly which parts of the answer are correct. What I’m less sure about is how much each mistake should cost. And even if I pick sensible penalties at the start of training, should I keep them fixed as the model gets better?
 
 The [Tversky index](https://arxiv.org/html/2610.02019v1#S3.SS2) lets us put different weights on the two mistakes in the robbery example. For a clip with at least one reference label, the score is
 
