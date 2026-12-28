@@ -318,6 +318,18 @@ aside h2, .read-next span {
   font: 14px/1.48 Inter, sans-serif;
   font-variant-numeric: tabular-nums;
 }
+.prose table.scores { display: table; width: 100%; }
+.prose .scores tr > :not(.label) { text-align: right; }
+.prose caption {
+  caption-side: bottom;
+  text-wrap: pretty;
+  text-align: left;
+  padding-top: 12px;
+  color: var(--muted);
+  font-variant-numeric: normal;
+  line-height: 1.6;
+}
+.prose caption a { white-space: nowrap; }
 .prose table + p:has(> em:only-child) {
   margin-top: 12px;
   color: var(--muted);

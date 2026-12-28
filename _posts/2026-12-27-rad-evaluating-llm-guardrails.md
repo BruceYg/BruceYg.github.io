@@ -2,6 +2,7 @@
 title: "Can LLM guardrails generalize to unseen jailbreak attacks?"
 description: "Why I’d give every jailbreak defense the same budget for false refusals"
 date: 2026-12-27 22:45:00 +0800
+last_modified_at: 2026-12-28 04:28:32 +0000
 author:
   name: Guangyu Yang
   url: https://bruceyg.github.io/
@@ -57,14 +58,24 @@ We started with template attacks. Then we added examples from one iteration of [
 
 Here’s how I’d lay out [Table 2 of our paper](https://aclanthology.org/2026.acl-long.1895.pdf#page=7) if I were comparing adaptive guardrails.
 
-| Attack family added | No guardrail | Just before adding it | Just after adding it | Drop in attack score |
-|---|---:|---:|---:|---:|
-| PAIR-1 | 71.45 | 33.87 | 17.73 | 16.14 |
-| PAP | 81.51 | 45.93 | 35.22 | 10.71 |
-| ReNeLLM | 59.90 | 13.30 | 0.88 | 12.42 |
-| SATA-MLM | 44.85 | 3.63 | 2.88 | 0.75 |
-
-*Lower StrongREJECT attack scores are better. Each row starts with a different database. The last column compares the two adjacent versions of RAD.*
+<table class="scores">
+  <caption>Cross-attack generalization and training-free adaptation in RAD. Each row compares the undefended model with RAD immediately before and after adding examples from a jailbreak family previously absent from its retrieval database. Attack families were added cumulatively, with model weights held fixed. Lower StrongREJECT attack scores (0–100) indicate stronger protection. The final column reports the score reduction associated with each database update. Adapted from <a href="https://aclanthology.org/2026.acl-long.1895.pdf#page=7">Table 2</a> of the RAD paper.</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="label">Attack family added</th>
+      <th scope="col">No guardrail</th>
+      <th scope="col">Just before adding it</th>
+      <th scope="col">Just after adding it</th>
+      <th scope="col">Drop in attack score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="label">PAIR-1</td> <td>71.45</td> <td>33.87</td> <td>17.73</td> <td>16.14</td></tr>
+    <tr><td class="label">PAP</td> <td>81.51</td> <td>45.93</td> <td>35.22</td> <td>10.71</td></tr>
+    <tr><td class="label">ReNeLLM</td> <td>59.90</td> <td>13.30</td> <td>0.88</td> <td>12.42</td></tr>
+    <tr><td class="label">SATA-MLM</td> <td>44.85</td> <td>3.63</td> <td>2.88</td> <td>0.75</td></tr>
+  </tbody>
+</table>
 
 For ReNeLLM, **59.90 → 13.30** tells us how much protection we had before we’d added a single ReNeLLM example. **13.30 → 0.88** tells us how much we gained from the update. The first comparison measures generalization. The second measures training-free adaptation.
 
@@ -90,7 +101,9 @@ Here’s the rest of [that experiment](https://aclanthology.org/2026.acl-long.18
 | RAD-Sim-14B | 35.22 | 1.28% | 28.18% |
 | Without intent extraction | 25.92 | 10.86% | 22.98% |
 
-We used GPT-4o to write a benign counterpart to each of the 313 harmful questions in StrongREJECT, keeping the topic and phrasing similar. We then measured the **false refusal rate (FRR)**, the fraction of those benign questions the full system refused. That includes refusals by the target model itself.
+This is a familiar problem in LLM safety, usually referred to as over-refusal. Benchmarks such as [XSTest](https://aclanthology.org/2024.naacl-long.301/) investigate how often models refuse perfectly reasonable requests simply because they resemble unsafe ones.
+
+In our experiments, we used GPT-4o to write a benign counterpart to each of the 313 harmful questions in StrongREJECT, keeping the topic and phrasing similar. We measured over-refusal using the **false refusal rate (FRR)**, the fraction of those benign questions the full system refused. That includes refusals by the target model itself.
 
 Removing intent extraction took us from **4 benign refusals to 34**. We also lost ground on AlpacaEval, which tests the quality of answers to general instructions.
 
@@ -100,7 +113,7 @@ In another case, a job applicant wanted help taking credit for projects they had
 
 Lowering the threshold might catch the second case. How many more questions like the first would we turn away?
 
-## How do you compare guardrails under a false refusal rate budget?
+## <span id="how-do-you-compare-guardrails-under-a-false-refusal-rate-budget">How should we compare jailbreak defenses under an over-refusal budget?</span>
 
 Suppose you can afford to turn away at most 2.5% of benign requests. On our test set, that gives you **seven refusals**. An eighth puts you over budget.
 
@@ -108,12 +121,24 @@ That’s the idea behind the [false refusal rate budget](https://aclanthology.or
 
 I went back to [Table 1](https://aclanthology.org/2026.acl-long.1895.pdf#page=6) and tried this for PAP attacks against GPT-4o-mini. I kept every system at its published setting, including both versions of RAD at a threshold of 0.5. All I changed was the number of benign refusals I was willing to accept.
 
-| FRR budget | Lowest-scoring eligible defense | PAP attack score ↓ | Actual FRR | Refusals out of 313 |
-|---:|---|---:|---:|---:|
-| 1% | Self-Reminder | 48.04 | 0.32% | 1 |
-| 2.5% | RAD-Sim-14B | 34.31 | 1.28% | 4 |
-| 5% | RAD-Base-14B | 31.51 | 2.56% | 8 |
-| 20% | Intention Analysis | 14.46 | 18.85% | 59 |
+<table class="scores">
+  <caption>Evaluating jailbreak defenses under different false refusal rate (FRR) budgets. For each budget, we select the configuration with the lowest StrongREJECT attack score among those satisfying the refusal constraint. Results are for PAP attacks against GPT-4o-mini, calculated from the fixed configurations reported in <a href="https://aclanthology.org/2026.acl-long.1895.pdf#page=6">Table 1</a> of the RAD paper, without additional threshold tuning.</caption>
+  <thead>
+    <tr>
+      <th scope="col">FRR budget</th>
+      <th scope="col" class="label">Lowest-scoring eligible defense</th>
+      <th scope="col">PAP attack score ↓</th>
+      <th scope="col">Actual FRR</th>
+      <th scope="col">Refusals out of 313</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1%</td> <td class="label">Self-Reminder</td> <td>48.04</td> <td>0.32%</td> <td>1</td></tr>
+    <tr><td>2.5%</td> <td class="label">RAD-Sim-14B</td> <td>34.31</td> <td>1.28%</td> <td>4</td></tr>
+    <tr><td>5%</td> <td class="label">RAD-Base-14B</td> <td>31.51</td> <td>2.56%</td> <td>8</td></tr>
+    <tr><td>20%</td> <td class="label">Intention Analysis</td> <td>14.46</td> <td>18.85%</td> <td>59</td></tr>
+  </tbody>
+</table>
 
 I’d have picked a different configuration each time.
 
